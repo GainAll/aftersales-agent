@@ -1,0 +1,14 @@
+[project]
+name = "aftersales-agent"
+version = "0.1.0"
+description = "Enterprise AfterSales Agent with DeerFlow-inspired Harness Guardrails, Ontology Policy Engine, MCP, and Eval/RSI loop"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.4.0",
+    "langchain-openai>=0.3.0",
+    "langchain-core>=0.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]
