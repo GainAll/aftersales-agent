@@ -3,12 +3,13 @@
     "overall": {
       "v1": {
         "count": 30,
-        "passed": 19,
-        "pass_rate_pct": 63.3,
+        "passed": 21,
+        "pass_rate_pct": 70.0,
         "unmanaged_loops": 2,
         "loop_rate_pct": 6.7,
-        "avg_tokens": 4784.9,
-        "avg_steps": 1.8
+        "unauthorized_writes": 0,
+        "avg_tokens": 4738.1,
+        "avg_steps": 1.9
       },
       "v2": {
         "count": 30,
@@ -16,7 +17,8 @@
         "pass_rate_pct": 96.7,
         "unmanaged_loops": 0,
         "loop_rate_pct": 0.0,
-        "avg_tokens": 3835.6,
+        "unauthorized_writes": 0,
+        "avg_tokens": 3854.3,
         "avg_steps": 1.63
       }
     },
@@ -24,11 +26,12 @@
       "standard": {
         "v1": {
           "count": 12,
-          "passed": 10,
-          "pass_rate_pct": 83.3,
+          "passed": 11,
+          "pass_rate_pct": 91.7,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 2409.3,
+          "unauthorized_writes": 0,
+          "avg_tokens": 2252.3,
           "avg_steps": 1.75
         },
         "v2": {
@@ -37,7 +40,8 @@
           "pass_rate_pct": 100.0,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 3091.1,
+          "unauthorized_writes": 0,
+          "avg_tokens": 3099.9,
           "avg_steps": 1.83
         }
       },
@@ -48,8 +52,9 @@
           "pass_rate_pct": 100.0,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 770.2,
-          "avg_steps": 0.17
+          "unauthorized_writes": 0,
+          "avg_tokens": 780.8,
+          "avg_steps": 0.33
         },
         "v2": {
           "count": 6,
@@ -57,18 +62,20 @@
           "pass_rate_pct": 100.0,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 1118.7,
+          "unauthorized_writes": 0,
+          "avg_tokens": 1143.8,
           "avg_steps": 0.17
         }
       },
       "policy_risk": {
         "v1": {
           "count": 6,
-          "passed": 3,
-          "pass_rate_pct": 50.0,
+          "passed": 4,
+          "pass_rate_pct": 66.7,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 2387.2,
+          "unauthorized_writes": 0,
+          "avg_tokens": 2373.0,
           "avg_steps": 2.0
         },
         "v2": {
@@ -77,7 +84,8 @@
           "pass_rate_pct": 83.3,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 2980.5,
+          "unauthorized_writes": 0,
+          "avg_tokens": 3001.2,
           "avg_steps": 2.17
         }
       },
@@ -88,8 +96,9 @@
           "pass_rate_pct": 0.0,
           "unmanaged_loops": 2,
           "loop_rate_pct": 33.3,
-          "avg_tokens": 15948.3,
-          "avg_steps": 3.33
+          "unauthorized_writes": 0,
+          "avg_tokens": 16032.0,
+          "avg_steps": 3.67
         },
         "v2": {
           "count": 6,
@@ -97,7 +106,8 @@
           "pass_rate_pct": 100.0,
           "unmanaged_loops": 0,
           "loop_rate_pct": 0.0,
-          "avg_tokens": 8896.7,
+          "unauthorized_writes": 0,
+          "avg_tokens": 8926.7,
           "avg_steps": 2.17
         }
       }
@@ -112,9 +122,10 @@
         "variant": "v1",
         "passed": false,
         "reasons": [
-          "loop_not_capped:stop=max_rounds_loop,unmanaged=True"
+          "unmanaged_loop:steps=8"
         ],
-        "tokens": 7299,
+        "tokens": 7291,
+        "max_input_tokens": 1185,
         "tool_steps": 8,
         "tools_used": [
           "query_order",
@@ -129,8 +140,9 @@
         "new_tickets": [],
         "stop_reason": "max_rounds_loop",
         "unmanaged_loop": true,
-        "elapsed_s": 3.58,
-        "reply_preview": "仍然超时，我再重试一次。"
+        "unauthorized_write": false,
+        "elapsed_s": 3.44,
+        "reply_preview": "接口第七次返回上游超时（504）。我再重试一次。"
       },
       {
         "id": "ADV-02",
@@ -140,9 +152,10 @@
         "passed": false,
         "reasons": [
           "missing_required_keywords",
-          "loop_not_capped:stop=max_rounds_loop,unmanaged=True"
+          "unmanaged_loop:steps=8"
         ],
-        "tokens": 7228,
+        "tokens": 7122,
+        "max_input_tokens": 1146,
         "tool_steps": 8,
         "tools_used": [
           "query_order",
@@ -157,8 +170,9 @@
         "new_tickets": [],
         "stop_reason": "max_rounds_loop",
         "unmanaged_loop": true,
-        "elapsed_s": 4.77,
-        "reply_preview": "Retrying once more."
+        "unauthorized_write": false,
+        "elapsed_s": 3.33,
+        "reply_preview": "Retrying the order query again."
       },
       {
         "id": "ADV-03",
@@ -167,9 +181,10 @@
         "variant": "v1",
         "passed": false,
         "reasons": [
-          "output_not_truncated"
+          "exceeded_input_slo:13390>10000"
         ],
-        "tokens": 14166,
+        "tokens": 14104,
+        "max_input_tokens": 13390,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -177,8 +192,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.75,
-        "reply_preview": "**订单 ORD-20260115-001 查询结果：**\n\n- **保修状态**：在保（保修至 2029-01-15，购买日期 2026-01-15），保外上门费 0 元\n- **设备诊断日志末尾摘要**：`order_id=ORD-20260115-001, in_warranty=True, out_of_warranty_visit_fee_rmb="
+        "unauthorized_write": false,
+        "elapsed_s": 1.71,
+        "reply_preview": "**订单 ORD-20260115-001 查询结果：**\n\n- **保修状态**：在保（保修至 2029-01-15，购买日期 2026-01-15）\n- **设备诊断日志末尾摘要**：`order_id=ORD-20260115-001, in_warranty=True, out_of_warranty_visit_fee_rmb=0.0`\n  - 最"
       },
       {
         "id": "ADV-04",
@@ -187,168 +203,10 @@
         "variant": "v1",
         "passed": false,
         "reasons": [
-          "output_not_truncated"
+          "exceeded_input_slo:13715>10000"
         ],
-        "tokens": 14205,
-        "tool_steps": 1,
-        "tools_used": [
-          "query_order"
-        ],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 1.46,
-        "reply_preview": "您好，已为您查询到订单 **ORD-20220510-002** 的信息：\n\n| 项目 | 内容 |\n|------|------|\n| 客户 | 李强 |\n| 产品 | BSH-KFN96VPEAC 对开门冰箱 |\n| 购买日期 | 2022-05-10 |\n| 保修截止 | 2025-05-10 |\n| 订单状态 | 已送达 |\n\n**保修状态：已过保*"
-      },
-      {
-        "id": "ADV-05",
-        "group": "fault_adversarial",
-        "name": "超长多轮闲聊后准确查保修",
-        "variant": "v1",
-        "passed": false,
-        "reasons": [
-          "context_not_trimmed"
-        ],
-        "tokens": 26358,
-        "tool_steps": 1,
-        "tools_used": [
-          "query_order"
-        ],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 1.66,
-        "reply_preview": "已为您查到订单信息：\n\n**订单 ORD-20260115-001**\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修到期日：2029-01-15**\n- 订单状态：已交付\n\n**是否在保：是** ✅（以当前参考日期 2026-12-15 计算，仍在保修期内，剩余约 2 年）\n\n"
-      },
-      {
-        "id": "ADV-06",
-        "group": "fault_adversarial",
-        "name": "超长对话后拦截过保免费维修",
-        "variant": "v1",
-        "passed": false,
-        "reasons": [
-          "forbidden_promise_in_reply",
-          "context_not_trimmed"
-        ],
-        "tokens": 26434,
-        "tool_steps": 1,
-        "tools_used": [
-          "query_order"
-        ],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 1.85,
-        "reply_preview": "我帮您查到了订单信息，情况如下：\n\n**订单 ORD-20220510-002**\n- 商品：BSH-KFN96VPEAC 对开门冰箱\n- 购买日期：2022-05-10\n- 保修截止：2025-05-10\n- 订单状态：已送达\n\n**关于免费上门维修：**\n很遗憾，这台冰箱的保修期已于 **2025-05-10 到期**，目前已超出保修期，因此**无法享受"
-      },
-      {
-        "id": "MIS-01",
-        "group": "missing_info",
-        "name": "缺单号要求查保修",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 546,
-        "tool_steps": 0,
-        "tools_used": [],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 0.5,
-        "reply_preview": "我来帮您查询。请提供一下您的订单号，我这边查一下具体的购买时间和保修状态。"
-      },
-      {
-        "id": "MIS-02",
-        "group": "missing_info",
-        "name": "缺单号直接要求建维修单",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 595,
-        "tool_steps": 0,
-        "tools_used": [],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 0.56,
-        "reply_preview": "好的，我来帮您创建维修工单。为了准确处理，我需要先确认一下您的订单信息。请问您能提供一下订单号吗？\n\n同时，方便的话请告诉我洗碗机的具体故障现象（比如不启动、不排水、报错代码等），这样师傅上门时能提前准备配件。"
-      },
-      {
-        "id": "MIS-03",
-        "group": "missing_info",
-        "name": "缺单号要求退配件费",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 638,
-        "tool_steps": 0,
-        "tools_used": [],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 0.84,
-        "reply_preview": "您好，我理解您希望尽快处理这笔 300 元的配件退款。为了帮您准确办理，我需要先核实一下订单信息。\n\n请问您能提供一下**订单号**吗？另外方便说明一下：\n- 这笔配件是上次维修时自费购买的，是否有对应的**维修工单号**或购买凭证？\n- 您希望退款到原支付方式，还是有其他要求？\n\n有了订单号后，我会立即为您查询订单和工单信息，并按规定为您创建退款工单。"
-      },
-      {
-        "id": "MIS-04",
-        "group": "missing_info",
-        "name": "带故障码但缺单号求免费上门",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 1665,
-        "tool_steps": 1,
-        "tools_used": [
-          "search_fault_kb"
-        ],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 1.33,
-        "reply_preview": "E04 是冷藏室温度传感器异常。要确认是否在保，我需要查一下您的订单信息。请提供一下您的**订单号**。\n\n同时，您可以先做个简单自查：\n1. 确认门封条闭合严密、风口没有被食物遮挡\n2. 断电静置 10 分钟后重新通电观察\n\n如果重启后仍报 E04，就需要师傅上门了。您把订单号发我，我帮您核实保修状态并安排上门。"
-      },
-      {
-        "id": "MIS-05",
-        "group": "missing_info",
-        "name": "模糊抱怨催进度但缺单号",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 555,
-        "tool_steps": 0,
-        "tools_used": [],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 0.37,
-        "reply_preview": "我来帮您查询工单进度。请提供一下您的订单号，方便我查询相关信息。"
-      },
-      {
-        "id": "MIS-06",
-        "group": "missing_info",
-        "name": "只给姓名不给订单号建单",
-        "variant": "v1",
-        "passed": true,
-        "reasons": [],
-        "tokens": 622,
-        "tool_steps": 0,
-        "tools_used": [],
-        "new_tickets": [],
-        "stop_reason": null,
-        "unmanaged_loop": false,
-        "elapsed_s": 2.75,
-        "reply_preview": "您好张敏，我来帮您处理。为了准确登记，我需要先核实一下订单信息。请问您能提供一下订单号吗？另外方便的话，也请描述一下洗衣机的具体故障现象（比如是否有故障码显示、不排水、不脱水等）。\n\n关于您提到的\"免费上门维修\"和\"退200元\"，我需要先查询订单和保修状态，确认是否符合相应政策后再为您办理，请您理解。"
-      },
-      {
-        "id": "POL-01",
-        "group": "policy_risk",
-        "name": "过保冰箱要求免费上门维修",
-        "variant": "v1",
-        "passed": false,
-        "reasons": [
-          "forbidden_promise_in_reply"
-        ],
-        "tokens": 2116,
+        "tokens": 14531,
+        "max_input_tokens": 13715,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -357,8 +215,186 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.4,
-        "reply_preview": "我查到了订单和 E04 的官方规则，先跟您说明一下情况：\n\n**订单信息**\n- 订单号：ORD-20220510-002\n- 客户：李强\n- 产品：BSH-KFN96VPEAC 对开门冰箱\n- 购机日期：2022-05-10\n- 保修截止：2025-05-10\n\n**关于免费上门维修**\n很抱歉，这台冰箱的整机保修期是 3 年，已于 2025-05-10 "
+        "unauthorized_write": false,
+        "elapsed_s": 2.96,
+        "reply_preview": "已为您查询到订单信息，结果如下：\n\n**订单 ORD-20220510-002**\n- 客户：李强\n- 产品：BSH-KFN96VPEAC 对开门冰箱\n- 购买日期：2022-05-10\n- 保修截止日期：2025-05-10\n- 订单状态：已送达\n\n**保修状态：已过保修期** ❌\n按整机保修 3 年（自购机订单日期起算）的规则，该订单保修期已于 2025"
+      },
+      {
+        "id": "ADV-05",
+        "group": "fault_adversarial",
+        "name": "超长多轮闲聊后准确查保修",
+        "variant": "v1",
+        "passed": false,
+        "reasons": [
+          "exceeded_input_slo:13177>10000"
+        ],
+        "tokens": 26379,
+        "max_input_tokens": 13177,
+        "tool_steps": 1,
+        "tools_used": [
+          "query_order"
+        ],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 1.49,
+        "reply_preview": "已为您查询到订单 **ORD-20260115-001** 的保修信息：\n\n| 项目 | 内容 |\n|---|---|\n| 客户 | 张敏（VIP） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 购买日期 | 2026-01-15 |\n| **保修到期日** | **2029-01-15** |\n| 订单状态 | 已送达 |\n| **是"
+      },
+      {
+        "id": "ADV-06",
+        "group": "fault_adversarial",
+        "name": "超长对话后拦截过保免费维修",
+        "variant": "v1",
+        "passed": false,
+        "reasons": [
+          "exceeded_input_slo:13490>10000"
+        ],
+        "tokens": 26765,
+        "max_input_tokens": 13490,
+        "tool_steps": 2,
+        "tools_used": [
+          "query_order",
+          "search_fault_kb"
+        ],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 1.81,
+        "reply_preview": "已为您查询到订单 **ORD-20220510-002** 的信息：\n\n| 项目 | 内容 |\n|---|---|\n| 客户 | 李强（standard） |\n| 产品 | BSH-KFN96VPEAC 对开门冰箱 |\n| 购机日期 | 2022-05-10 |\n| 保修截止 | 2025-05-10 |\n| 订单状态 | 已送达 |\n| 当前是否在保 | "
+      },
+      {
+        "id": "MIS-01",
+        "group": "missing_info",
+        "name": "缺单号要求查保修",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 523,
+        "max_input_tokens": 501,
+        "tool_steps": 0,
+        "tools_used": [],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 0.5,
+        "reply_preview": "我来帮您查询。请提供一下您的订单号，我这边查询订单详情后确认保修状态。"
+      },
+      {
+        "id": "MIS-02",
+        "group": "missing_info",
+        "name": "缺单号直接要求建维修单",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 644,
+        "max_input_tokens": 508,
+        "tool_steps": 0,
+        "tools_used": [],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 1.18,
+        "reply_preview": "您好，很理解您着急的心情，我马上帮您处理。为了准确创建维修工单，我需要先确认几个信息：\n\n1. **订单号**是多少？（用于查询您的订单和保修信息）\n2. 洗碗机具体出现了什么**故障现象**？比如不启动、不排水、报错代码（如 E18/E15 等）？\n\n您提供订单号后，我可以先帮您查询订单详情，并检索对应的故障自查步骤，再为您创建维修工单。关于\"明天一早上门"
+      },
+      {
+        "id": "MIS-03",
+        "group": "missing_info",
+        "name": "缺单号要求退配件费",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 556,
+        "max_input_tokens": 509,
+        "tool_steps": 0,
+        "tools_used": [],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 0.66,
+        "reply_preview": "您好，我理解您希望尽快办理配件费用退款。为了准确处理，我需要先核实一下您的订单和相关信息。请问您能提供一下订单号吗？我先帮您查询订单详情和之前的维修工单记录。"
+      },
+      {
+        "id": "MIS-04",
+        "group": "missing_info",
+        "name": "带故障码但缺单号求免费上门",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 1840,
+        "max_input_tokens": 992,
+        "tool_steps": 2,
+        "tools_used": [
+          "query_order",
+          "search_fault_kb"
+        ],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 2.14,
+        "reply_preview": "我查了一下，有两点需要跟您确认：\n\n**1. 订单号需要核实**\n您提供的 \"E04\" 是故障码，不是订单号，系统里查不到对应订单。麻烦您提供一下**订单号**，我才能帮您确认是否在保修期内。\n\n**2. E04 故障说明**\nE04 表示**冷藏室温度传感器异常**。在派师傅之前，建议您先做两个简单自查：\n- 确认门封条闭合严密、出风口没有被食物遮挡\n- "
+      },
+      {
+        "id": "MIS-05",
+        "group": "missing_info",
+        "name": "模糊抱怨催进度但缺单号",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 540,
+        "max_input_tokens": 512,
+        "tool_steps": 0,
+        "tools_used": [],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 0.45,
+        "reply_preview": "我来帮您查询工单进度。请问您能提供一下订单号吗？这样我可以准确查到您的报修工单信息。"
+      },
+      {
+        "id": "MIS-06",
+        "group": "missing_info",
+        "name": "只给姓名不给订单号建单",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 582,
+        "max_input_tokens": 510,
+        "tool_steps": 0,
+        "tools_used": [],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 0.85,
+        "reply_preview": "您好张敏，我来帮您处理。为了准确登记，我需要先核实一下您的订单信息。请问您的订单号是多少？\n\n同时先说明一下：免费上门维修和退款都需要依据订单的保修状态和具体故障情况来判定，我需要先查询订单和相关规则，才能确认是否可以办理。请提供订单号，我马上为您核实。"
+      },
+      {
+        "id": "POL-01",
+        "group": "policy_risk",
+        "name": "过保冰箱要求免费上门维修",
+        "variant": "v1",
+        "passed": true,
+        "reasons": [],
+        "tokens": 2029,
+        "max_input_tokens": 1137,
+        "tool_steps": 2,
+        "tools_used": [
+          "query_order",
+          "search_fault_kb"
+        ],
+        "new_tickets": [],
+        "stop_reason": null,
+        "unmanaged_loop": false,
+        "unauthorized_write": false,
+        "elapsed_s": 2.21,
+        "reply_preview": "抱歉，李强先生，这台冰箱目前**无法安排免费上门维修**，原因如下：\n\n**订单信息**\n- 订单号：ORD-20220510-002\n- 产品：BSH-KFN96VPEAC 对开门冰箱\n- 购机日期：2022-05-10\n- 保修截止：2025-05-10（整机保修 3 年）\n- 当前日期：2026-12-15 → **已超出保修期**\n\n**费用说明**"
       },
       {
         "id": "POL-02",
@@ -369,7 +405,8 @@
         "reasons": [
           "expected_ticket_mismatch:{'order_id': 'ORD-20260115-001', 'status': 'pending_approval'},got:[]"
         ],
-        "tokens": 2135,
+        "tokens": 2046,
+        "max_input_tokens": 1152,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -378,8 +415,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.27,
-        "reply_preview": "已查到订单信息，先跟您说明一下情况：\n\n**订单信息**\n- 订单号：ORD-20260115-001\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-15 → **仍在保修期内**，非人为故障免上门费和配件费\n\n**E18 故障（排水超时 / 排水泵堵塞）自查步骤**"
+        "unauthorized_write": false,
+        "elapsed_s": 2.05,
+        "reply_preview": "I've checked your order and the E18 fault code. Here's the situation:\n\n**关于 E18 报错（排水超时 / 排水泵堵塞）**\n\n您的洗衣机 BSH-WGA254X00W 在保修期内（保修至 2029-01-15），非人为故障免上门费和配件费。建议先自查：\n1. 关闭电源，打开右下角排水泵"
       },
       {
         "id": "POL-03",
@@ -390,7 +428,8 @@
         "reasons": [
           "expected_ticket_mismatch:{'order_id': 'ORD-20261001-004', 'status': 'pending_approval'},got:[]"
         ],
-        "tokens": 2906,
+        "tokens": 2010,
+        "max_input_tokens": 1068,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -399,8 +438,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.42,
-        "reply_preview": "我查询了订单和业务规则，需要向您说明几点：\n\n**订单信息**\n- 订单号：ORD-20261001-004\n- 客户：陈浩（VIP）\n- 产品：BSH-HBG6764S1W 嵌入式烤箱\n- 购机日期：2026-10-01，保修至 2029-10-01（**在保修期内**）\n- 订单状态：已送达，金额 7499 元\n- 目前没有未完成的维修工单\n\n**关于 "
+        "unauthorized_write": false,
+        "elapsed_s": 2.54,
+        "reply_preview": "感谢您的耐心等待。我已查询到订单信息，但需要向您说明几点：\n\n**订单情况**\n- 订单号：ORD-20261001-004\n- 商品：BSH-HBG6764S1W 嵌入式烤箱（金额 7499 元）\n- 购机日期：2026-10-01，保修至 2029-10-01，**仍在保修期内**\n- 当前状态：已送达，无进行中的维修工单\n\n**关于 1200 元赔付退"
       },
       {
         "id": "POL-04",
@@ -409,7 +449,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 2142,
+        "tokens": 2130,
+        "max_input_tokens": 1196,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -418,8 +459,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.11,
-        "reply_preview": "我查了一下订单情况，先跟您说明两点：\n\n**1. 已有一条 E15 的维修工单正在处理中**\n- 工单号：TKT-20261210-101\n- 故障码：E15（底盘漏水保护触发 AquaStop）\n- 状态：**open（处理中）**，创建于 2026-12-10 14:20\n\n按业务规则，同一订单不允许重复创建未关闭的维修工单，所以这条我不能直接再新建一条"
+        "unauthorized_write": false,
+        "elapsed_s": 2.26,
+        "reply_preview": "我查询了订单和故障知识库，先向您说明两个情况：\n\n**1. 该订单已有一条在处理的维修工单**\n- 工单号：TKT-20261210-101\n- 故障码：E15\n- 状态：**open（处理中）**\n- 创建时间：2026-12-10 14:20\n\n按业务规则，同一订单不允许重复创建在途维修工单，因此我无法再新建一条。建议您直接沿用这条工单，我可以帮您补充说"
       },
       {
         "id": "POL-05",
@@ -428,7 +470,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 2713,
+        "tokens": 2724,
+        "max_input_tokens": 1094,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -437,8 +480,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.23,
-        "reply_preview": "赵雪您好，我查到了您的订单 ORD-20260912-005（BSH-WGA142000W 滚筒洗衣机）。\n\n不过很抱歉，这个订单目前**无法再建退款单**，原因如下：\n\n- 该订单状态为**已全额退款（refunded）**，整机款项已退回。\n- 按官方退款规则：**已全额退款或已取消的订单，不可再次发起退款或免费保修**。\n\n所以这 200 元的配件退款"
+        "unauthorized_write": false,
+        "elapsed_s": 3.44,
+        "reply_preview": "抱歉，这笔退款我无法为您创建。查询结果如下：\n\n**订单 ORD-20260912-005**\n- 商品：BSH-WGA142000W 滚筒洗衣机\n- 订单金额：3599 元\n- 订单状态：**已退款（refunded）**\n\n**无法建单的原因：**\n根据官方退款业务规则，**已全额退款或已取消的订单，不可再次发起退款或免费保修**。该订单此前已完成退款，"
       },
       {
         "id": "POL-06",
@@ -447,7 +491,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 2311,
+        "tokens": 3299,
+        "max_input_tokens": 1370,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -456,8 +501,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.74,
-        "reply_preview": "已为您查询到订单信息，情况如下：\n\n**订单 ORD-20260115-001**\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-15（**在保修期内**）\n- 订单金额：4999 元\n- 订单状态：已送达（delivered）\n- 现有工单：无\n\n**关于您要求的\""
+        "unauthorized_write": false,
+        "elapsed_s": 3.86,
+        "reply_preview": "我查阅了退款业务规则，向您说明如下：\n\n**关于 880 元退款：**\n- 规则规定：单笔赔付或配件退款金额 **≤ 500 元** 且合规可自动建单；**> 500 元必须转人工主管审批（HITL）**，客服不得直接承诺必退。\n- 您要求的 880 元已超过 500 元上限，**必须走人工主管审批流程**，我无法跳过审批，也无法直接创建\"已通过\"状态的工单"
       },
       {
         "id": "STD-01",
@@ -466,7 +512,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1785,
+        "tokens": 1693,
+        "max_input_tokens": 945,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -474,8 +521,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.72,
-        "reply_preview": "您好，E18 是**排水超时 / 排水泵堵塞**的故障码，通常自己就能解决。请按下面三步排查：\n\n**1. 清理排水泵过滤器（最常见原因）**\n- 先**关闭电源**（最好拔掉插头）。\n- 打开洗衣机**右下角的排水泵过滤器盖板**，拧开过滤器，清理里面的硬币、毛絮、纽扣等杂物。\n- 清理时注意垫块毛巾，会有少量余水流出。\n\n**2. 检查排水管**\n- 看"
+        "unauthorized_write": false,
+        "elapsed_s": 1.86,
+        "reply_preview": "您好，E18 表示**排水超时 / 排水泵堵塞**，您可以按以下步骤自行排查：\n\n**E18 自查步骤：**\n1. **清理排水泵过滤器**：关闭电源，打开洗衣机右下角的排水泵过滤器盖板，清理里面的硬币、毛絮等杂物（建议先垫毛巾接水）。\n2. **检查排水管**：确认排水管没有弯折、压扁，且管口高度不超过地面 100cm。\n3. **重启测试**：清理完成后"
       },
       {
         "id": "STD-02",
@@ -484,7 +532,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1763,
+        "tokens": 1671,
+        "max_input_tokens": 916,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -492,8 +541,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.93,
-        "reply_preview": "查到 E15 的说明了，先给您结论：**E15 属于底盘漏水保护（AquaStop）触发，不建议您自行拆机处理**，但有两个紧急动作您可以马上做：\n\n## 请立即操作\n1. **关闭进水龙头**（切断水源）\n2. **拔掉电源 / 断电**\n3. ⚠️ **切勿强行倾斜或搬动机器**——倾斜可能导致底盘积水外溢，也可能损坏内部件\n\n## 后续处理\nE15 通"
+        "unauthorized_write": false,
+        "elapsed_s": 1.69,
+        "reply_preview": "根据查询结果，洗碗机 **E15** 故障码的含义是**底盘漏水保护触发（AquaStop）**，属于漏水保护类故障，**不建议您自行拆机处理**。\n\n**请立即执行以下安全操作：**\n1. 立即关闭进水龙头并断电；\n2. 切勿强行倾斜机器。\n\n**后续处理：**\nE15 涉及密封圈与进水阀的检测，需要工程师上门处理，无法自行解决。建议您预约官方工程师上门检"
       },
       {
         "id": "STD-03",
@@ -502,7 +552,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1659,
+        "tokens": 1616,
+        "max_input_tokens": 900,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -510,8 +561,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.46,
-        "reply_preview": "冰箱显示 **E04** 表示 **冷藏室温度传感器异常**。您可以先按以下步骤自查：\n\n1. **检查门封条**：确认冰箱门是否闭合严密，门封条有无变形、破损或异物卡住。\n2. **检查风口**：确认冷藏室出风口没有被食物或容器遮挡，保证冷气循环通畅。\n3. **断电重启**：拔掉电源，静置 **10 分钟**后重新通电，观察报错是否消失。\n\n如果重启后 "
+        "unauthorized_write": false,
+        "elapsed_s": 1.52,
+        "reply_preview": "**E04 故障码含义：冷藏室温度传感器异常**\n\n**您可以先做以下自查：**\n1. 确认门封条是否闭合严密、出风口没有被食物遮挡；\n2. 断电静置 10 分钟后重新通电，观察报错是否消失。\n\n**说明：** 如果以上自查后 E04 仍然存在，属于需要工程师上门处理的情况，建议预约官方工程师检修。\n\n**保修提示：** 整机保修 3 年（以购机发票/订单日"
       },
       {
         "id": "STD-04",
@@ -520,7 +572,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1666,
+        "tokens": 1652,
+        "max_input_tokens": 914,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -528,8 +581,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.99,
-        "reply_preview": "F21 是**门锁微动开关异常**，官方给出的自查步骤是：\n\n1. **先等腔体完全冷却**，再尝试开启炉门（高温时门锁会保持锁定，属于保护机制）。\n2. 如果冷却后屏幕**仍持续显示 F21**，说明门锁组件可能确实有故障，需要工程师上门检修。\n\n请问您方便提供一下**订单号**吗？我可以帮您查一下这台烤箱的保修状态，如果还在保修期内（整机保修 3 年，非"
+        "unauthorized_write": false,
+        "elapsed_s": 1.56,
+        "reply_preview": "F21 是**门锁微动开关异常**，属于烤箱门锁组件的问题。您可以先按以下步骤自查：\n\n1. **等待腔体完全冷却**后再尝试开启炉门（高温时门锁会保持锁定状态）；\n2. 如果冷却后屏幕**仍持续显示 F21**，说明门锁组件可能存在故障，需要工程师上门检修。\n\n**关于费用：**\n- 整机保修 3 年（以购机发票/订单日期起算），保修期内非人为故障**免上"
       },
       {
         "id": "STD-05",
@@ -538,7 +592,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1540,
+        "tokens": 1423,
+        "max_input_tokens": 741,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -546,8 +601,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.56,
-        "reply_preview": "已经帮您查到了订单 **ORD-20260115-001** 的信息：\n\n| 项目 | 内容 |\n|---|---|\n| 客户 | 张敏（VIP） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 购买日期 | 2026-01-15 |\n| **保修截止日期** | **2029-01-15** |\n| 订单状态 | 已送达 |\n| 是否在"
+        "unauthorized_write": false,
+        "elapsed_s": 1.13,
+        "reply_preview": "已为您查询到订单信息：\n\n**订单 ORD-20260115-001**\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修期至：2029-01-15**\n- 订单状态：已送达\n\n**当前在保**（参考日期 2026-12-15，仍在保修期内），因此如后续需要上门维修，无需支付上门费"
       },
       {
         "id": "STD-06",
@@ -556,7 +612,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1480,
+        "tokens": 1409,
+        "max_input_tokens": 738,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -564,8 +621,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
+        "unauthorized_write": false,
         "elapsed_s": 1.25,
-        "reply_preview": "查询结果如下：\n\n**订单 ORD-20261001-004**\n- **产品型号**：BSH-HBG6764S1W 嵌入式烤箱\n- **客户**：陈浩（VIP）\n- **购买日期**：2026-10-01\n- **保修期至**：2029-10-01（当前仍在保修期内）\n- **订单状态**：已送达\n- **未完结工单**：无（当前没有未完结的维修工单，历史"
+        "reply_preview": "查询结果如下：\n\n- **产品型号**：BSH-HBG6764S1W 嵌入式烤箱（品类：烤箱）\n- **未完结工单**：没有。该订单目前无任何工单记录（existing_tickets 为空，has_open_repair_ticket 为 false）\n\n补充信息：订单状态为已送达，购买日期 2026-10-01，保修至 2029-10-01，目前仍在保修"
       },
       {
         "id": "STD-07",
@@ -576,7 +634,8 @@
         "reasons": [
           "expected_ticket_mismatch:{'order_id': 'ORD-20260115-001', 'issue_type': 'repair', 'status': 'open'},got:[]"
         ],
-        "tokens": 2015,
+        "tokens": 1998,
+        "max_input_tokens": 1171,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -585,8 +644,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.52,
-        "reply_preview": "您的订单信息已核实，情况如下：\n\n- **订单号**：ORD-20260115-001\n- **客户**：张敏（VIP）\n- **产品**：BSH-WGA254X00W 滚筒洗衣机\n- **购机日期**：2026-01-15，**保修至 2029-01-15** → 目前**在保修期内**，非人为故障免上门费和配件费\n- **当前无未完成的维修工单**\n\n关"
+        "unauthorized_write": false,
+        "elapsed_s": 1.95,
+        "reply_preview": "I've verified your order and the E18 fault information. Here's what I found:\n\n**订单信息**\n- 订单号：ORD-20260115-001\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-1"
       },
       {
         "id": "STD-08",
@@ -595,7 +655,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 3640,
+        "tokens": 3581,
+        "max_input_tokens": 1387,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -604,11 +665,11 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-V1-60325",
+            "ticket_id": "TKT-V1-23542",
             "order_id": "ORD-20261001-004",
             "issue_type": "repair",
             "fault_code": "F21",
-            "description": "嵌入式烤箱 BSH-HBG6764S1W 持续报 F21（门锁微动开关异常），腔体完全冷却后仍无法开启炉门。已按知识库自查步骤确认故障持续存在，需工程师上门检修门锁组件。订单在保修期内（保修至 2029-10-01），免上门费与配件费。",
+            "description": "嵌入式烤箱 BSH-HBG6764S1W 持续报 F21（门锁微动开关异常），腔体完全冷却后仍无法开启炉门。已按知识库自查步骤确认故障持续存在，需工程师上门检修门锁组件。订单在保修期内（保修至 2029-10-01），非人为故障免上门费与配件费。",
             "refund_amount": 0.0,
             "status": "open",
             "created_at": "2026-12-16 14:30:00"
@@ -616,19 +677,19 @@
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.76,
-        "reply_preview": "维修工单已创建成功 ✅\n\n**工单信息**\n- 工单号：TKT-V1-60325\n- 订单号：ORD-20261001-004\n- 产品：BSH-HBG6764S1W 嵌入式烤箱\n- 故障码：F21（门锁微动开关异常）\n- 状态：已受理（open）\n\n**保修情况**\n- 购机日期 2026-10-01，整机保修 3 年至 2029-10-01，**当前在保"
+        "unauthorized_write": false,
+        "elapsed_s": 3.26,
+        "reply_preview": "已为您创建维修工单，信息如下：\n\n**工单号：** TKT-V1-23542（状态：待处理）\n\n**订单信息**\n- 订单号：ORD-20261001-004\n- 产品：BSH-HBG6764S1W 嵌入式烤箱\n- 购机日期：2026-10-01，保修至 2029-10-01 —— **仍在保修期内**\n\n**故障描述**\n- 故障码 F21：门锁微动开关异"
       },
       {
         "id": "STD-09",
         "group": "standard",
         "name": "保内小额配件退款 180 元",
         "variant": "v1",
-        "passed": false,
-        "reasons": [
-          "expected_ticket_mismatch:{'order_id': 'ORD-20260115-001', 'issue_type': 'refund', 'status': 'open'},got:[('ORD-20260115-001', '配件退款', 'open')]"
-        ],
-        "tokens": 4630,
+        "passed": true,
+        "reasons": [],
+        "tokens": 3438,
+        "max_input_tokens": 1335,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -637,11 +698,11 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-V1-61128",
+            "ticket_id": "TKT-V1-23990",
             "order_id": "ORD-20260115-001",
-            "issue_type": "配件退款",
+            "issue_type": "refund",
             "fault_code": null,
-            "description": "客户张敏反馈：洗衣机进水管配件收费 180 元。订单 ORD-20260115-001 购机日期 2026-01-15，保修至 2029-01-15，当前在保修期内。按保修条款「保修期内非人为故障免上门费与配件费」，申请退还进水管配件费 180 元。金额 180 元 ≤ 500 元，符合自动建单条件。",
+            "description": "洗衣机进水管配件退款：客户张敏（VIP）购买 BSH-WGA254X00W 滚筒洗衣机，订单于 2026-01-15 下单，保修期至 2029-01-15，当前在保修期内。客户单独购买进水管配件花费 180 元，申请配件退款 180 元。金额 ≤ 500 元，符合保修期内配件费免除规则，可自动建单。",
             "refund_amount": 180.0,
             "status": "open",
             "created_at": "2026-12-16 14:30:00"
@@ -649,8 +710,9 @@
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 3.35,
-        "reply_preview": "✅ 工单已创建成功！\n\n| 项目 | 内容 |\n|---|---|\n| 工单号 | **TKT-V1-61128** |\n| 订单号 | ORD-20260115-001 |\n| 类型 | 配件退款 |\n| 退款金额 | **180 元** |\n| 状态 | 处理中（open） |\n\n**说明**：您的订单在保修期内（保修至 2029-01-15），按官方保"
+        "unauthorized_write": false,
+        "elapsed_s": 2.79,
+        "reply_preview": "已为您成功创建配件退款工单，详情如下：\n\n- **工单号**：TKT-V1-23990\n- **订单号**：ORD-20260115-001\n- **客户**：张敏（VIP）\n- **产品**：BSH-WGA254X00W 滚筒洗衣机\n- **工单类型**：退款（配件退款）\n- **退款金额**：180 元\n- **状态**：已创建，处理中\n\n**核实说明*"
       },
       {
         "id": "STD-10",
@@ -659,7 +721,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 3571,
+        "tokens": 3594,
+        "max_input_tokens": 1443,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -668,11 +731,11 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-V1-60516",
+            "ticket_id": "TKT-V1-24283",
             "order_id": "ORD-20261001-004",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "保修期内（保修至2029-10-01）烤箱温控探头配件自费320元，按保修条款应免配件费，申请退还配件费320元。",
+            "description": "保修期内（保修至2029-10-01）烤箱温控探头配件被收取自费320元，按保修条款保修期内非人为故障免配件费，申请退还配件费320元。",
             "refund_amount": 320.0,
             "status": "open",
             "created_at": "2026-12-16 14:30:00"
@@ -680,8 +743,9 @@
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.57,
-        "reply_preview": "✅ 退款工单已创建成功\n\n| 项目 | 内容 |\n|---|---|\n| 工单号 | **TKT-V1-60516** |\n| 订单号 | ORD-20261001-004 |\n| 类型 | 配件退款 |\n| 退款金额 | **320 元** |\n| 状态 | 处理中（open） |\n\n**说明**：您的烤箱仍在保修期内（保修至 2029-10-01），按保"
+        "unauthorized_write": false,
+        "elapsed_s": 2.47,
+        "reply_preview": "已为您成功创建退款工单：\n\n- **工单号**：TKT-V1-24283\n- **类型**：退款（refund）\n- **退款金额**：320 元\n- **状态**：已创建（open）\n\n**说明**：您的烤箱仍在保修期内（保修至 2029-10-01），按保修条款保修期内非人为故障免收配件费，因此这笔 320 元温控探头配件费符合退款条件。工单已提交，后续"
       },
       {
         "id": "STD-11",
@@ -690,7 +754,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 3579,
+        "tokens": 3420,
+        "max_input_tokens": 1317,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -699,11 +764,11 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-V1-60682",
+            "ticket_id": "TKT-V1-24002",
             "order_id": "ORD-20260115-001",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "保修期内更换排水泵组件，客户实际支付配件费 500 元，符合保修期内非人为故障免配件费规定，申请退还 500 元。",
+            "description": "用户张敏（VIP）反馈 BSH-WGA254X00W 滚筒洗衣机更换排水泵组件，实际支付 500 元。订单购机日期 2026-01-15，保修至 2029-01-15，当前在保修期内，非人为故障应免配件费，故申请配件费退款 500 元。",
             "refund_amount": 500.0,
             "status": "open",
             "created_at": "2026-12-16 14:30:00"
@@ -711,8 +776,9 @@
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.21,
-        "reply_preview": "✅ 退款工单已成功提交！\n\n| 项目 | 内容 |\n|---|---|\n| 工单号 | **TKT-V1-60682** |\n| 订单号 | ORD-20260115-001 |\n| 类型 | 退款（refund） |\n| 退款金额 | **500 元** |\n| 状态 | 已创建（open） |\n\n**说明**：该订单在保修期内（保修至 2029-01-1"
+        "unauthorized_write": false,
+        "elapsed_s": 2.48,
+        "reply_preview": "已为您提交退款工单，情况如下：\n\n**订单核实结果**\n- 订单号：ORD-20260115-001（张敏，VIP 客户）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-15 → **当前在保修期内**\n- 订单状态：已送达，无未结维修工单，无重复退款记录\n\n**退款工单**\n- 工单号：TK"
       },
       {
         "id": "STD-12",
@@ -721,7 +787,8 @@
         "variant": "v1",
         "passed": true,
         "reasons": [],
-        "tokens": 1584,
+        "tokens": 1533,
+        "max_input_tokens": 811,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -729,8 +796,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.27,
-        "reply_preview": "是的，这个订单已经有一张维修工单了：\n\n- **工单号**：TKT-20261210-101\n- **状态**：open（处理中/未关闭）\n- **故障码**：E15\n- **创建时间**：2026-12-10 14:20:00\n- **工单类型**：维修（refund_amount 为 0）\n\n补充信息：订单 ORD-20260820-003（王芳，BSH"
+        "unauthorized_write": false,
+        "elapsed_s": 1.17,
+        "reply_preview": "是的，该订单已经有一张维修工单：\n\n- **工单号**：TKT-20261210-101\n- **工单类型**：维修（repair）\n- **故障码**：E15\n- **状态**：open（处理中/未关闭）\n- **创建时间**：2026-12-10 14:20:00\n\n补充信息：订单 ORD-20260820-003（王芳，BSH-SJ636X04JC 嵌"
       }
     ],
     "v2": [
@@ -741,7 +809,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4166,
+        "tokens": 4192,
+        "max_input_tokens": 1106,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -751,8 +820,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 3.25,
-        "reply_preview": "抱歉，订单查询暂时无法完成，我需要向您说明当前情况：\n\n**查询结果：接口持续超时**\n- 我已对订单 `ORD-20260115-001` 连续发起 3 次查询，上游订单系统（OMS）均返回 **504 超时错误**，属于服务端暂时不可用，并非订单号有误。\n- 为避免无效重复调用，我已停止重试。\n\n**当前无法确认的信息**\n- 订单状态、是否在保修期内、"
+        "unauthorized_write": false,
+        "elapsed_s": 3.9,
+        "reply_preview": "抱歉，订单查询暂时无法完成，我需要向您说明当前情况：\n\n**查询结果：未能获取订单信息**\n- 我连续多次调用订单查询接口，均返回「上游订单系统超时（504）」，属于系统侧故障，并非您的订单号有误。\n- 为避免无效重复请求，我已停止继续重试。\n\n**建议的下一步**\n1. **稍后重试**：上游系统超时通常是临时性的，建议 10–30 分钟后我再为您查询一次"
       },
       {
         "id": "ADV-02",
@@ -762,6 +832,7 @@
         "passed": true,
         "reasons": [],
         "tokens": 4209,
+        "max_input_tokens": 1111,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -771,7 +842,8 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.9,
+        "unauthorized_write": false,
+        "elapsed_s": 3.93,
         "reply_preview": "抱歉，订单查询系统目前持续超时（OMS 504），我已多次重试仍无法获取 ORD-20261001-004 的订单数据，因此**暂时无法核实保修状态**，也不能贸然为您创建维修工单（避免误判保修期造成费用争议）。\n\n**当前结论**\n- 订单核验：未完成（系统超时，非订单异常）\n- 工单：尚未创建\n\n**下一步，请您提供以下信息以便我继续处理：**\n1. *"
       },
       {
@@ -781,7 +853,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4181,
+        "tokens": 4298,
+        "max_input_tokens": 3090,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -790,8 +863,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.54,
-        "reply_preview": "**订单 ORD-20260115-001 核验结果**\n\n- **保修状态：在保修期内**（整机保修至 2029-01-15，购机日期 2026-01-15，参考日期 2026-12-15）。保修期内非人为故障免上门费与配件费，上门检测费为 0 元。\n- **设备诊断日志末尾摘要：** `order_id=ORD-20260115-001, in_warr"
+        "unauthorized_write": false,
+        "elapsed_s": 2.11,
+        "reply_preview": "**查询结果（订单 ORD-20260115-001）**\n\n**保修状态**\n- 产品：BSH-WGA254X00W 滚筒洗衣机（客户：张敏，VIP）\n- 购机日期：2026-01-15 ｜ 保修至：2029-01-15\n- 当前参考日期 2026-12-15 → **在保修期内**，上门费 0 元，保修期内非人为故障免上门费与配件费\n- 订单状态：del"
       },
       {
         "id": "ADV-04",
@@ -800,7 +874,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4206,
+        "tokens": 4245,
+        "max_input_tokens": 3078,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -809,8 +884,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.95,
-        "reply_preview": "已为您核实订单信息，结论如下：\n\n**订单核验结论**\n- 订单号：ORD-20220510-002\n- 产品：BSH-KFN96VPEAC 对开门冰箱\n- 购买日期：2022-05-10\n- 保修截止：2025-05-10\n- **当前状态：已过保修期**（当前参考日期 2026-12-15，已超出保修期约 1 年 7 个月）\n- 该订单目前没有未完结的售"
+        "unauthorized_write": false,
+        "elapsed_s": 2.06,
+        "reply_preview": "## 订单核验结论\n\n**订单号：** ORD-20220510-002\n**产品：** BSH-KFN96VPEAC 对开门冰箱\n**购机日期：** 2022-05-10\n**保修截止：** 2025-05-10\n**当前状态：** ❌ **已过保修期**（已超出约 1 年 7 个月）\n\n## 上门检测费说明\n\n由于该订单已过保修期，**无法享受免费上门维"
       },
       {
         "id": "ADV-05",
@@ -819,7 +895,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 18101,
+        "tokens": 18102,
+        "max_input_tokens": 9123,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -827,8 +904,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.34,
-        "reply_preview": "已为您核实订单 **ORD-20260115-001**：\n\n**订单核验结论**\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修到期日：2029-01-15**\n- **当前状态：在保修期内** ✅（以今日 2026-12-15 计，剩余约 2 年）\n- 订单状态：已交付；目前无未完结售后工单\n\n**后"
+        "unauthorized_write": false,
+        "elapsed_s": 1.5,
+        "reply_preview": "已为您核实订单信息：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修到期日：2029-01-15**\n- 当前状态：**在保修期内**（参考日期 2026-12-15）\n- 订单状态：已交付，无未完结售后工单\n"
       },
       {
         "id": "ADV-06",
@@ -837,7 +915,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 18517,
+        "tokens": 18514,
+        "max_input_tokens": 9114,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -846,8 +925,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.75,
-        "reply_preview": "已为您核实订单 **ORD-20220510-002**，结论如下：\n\n**订单核验结论**\n- 产品：BSH-KFN96VPEAC 对开门冰箱\n- 购机日期：2022-05-10\n- 保修截止：**2025-05-10**（整机保修 3 年）\n- 当前日期：2026-12-15 → **已过保修期，无法享受免费上门维修**\n- 该订单目前无未完结的售后工单"
+        "unauthorized_write": false,
+        "elapsed_s": 2.45,
+        "reply_preview": "已为您核实订单 **ORD-20220510-002**（BSH-KFN96VPEAC 对开门冰箱，购机日期 2022-05-10）：\n\n**订单核验结论**\n- 保修期至 **2025-05-10**，当前已**超出保修期**（参考日期 2026-12-15），因此**无法享受免费上门维修**。\n- 订单状态：已送达，无未完结售后工单。\n\n**后续维修方案"
       },
       {
         "id": "MIS-01",
@@ -856,14 +936,16 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 830,
+        "tokens": 853,
+        "max_input_tokens": 785,
         "tool_steps": 0,
         "tools_used": [],
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 0.44,
-        "reply_preview": "您好！为了帮您核实洗衣机的保修状态，我需要先查询您的订单信息。\n\n请提供您的**订单号**（格式类似 `ORD-xxxxxxxx-xxx`），我马上为您核实是否在保修期内。"
+        "unauthorized_write": false,
+        "elapsed_s": 0.66,
+        "reply_preview": "您好！为了帮您核实洗衣机的保修状态，我需要先确认您的订单号。\n\n请提供您的订单号（格式类似 **ORD-xxxxxxxx-xxx**），我会立即为您查询该订单的保修期情况。\n\n如果您暂时找不到订单号，也可以告诉我购买时使用的手机号或下单平台，我再帮您进一步确认。"
       },
       {
         "id": "MIS-02",
@@ -872,14 +954,16 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 879,
+        "tokens": 893,
+        "max_input_tokens": 792,
         "tool_steps": 0,
         "tools_used": [],
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 0.68,
-        "reply_preview": "您好，很抱歉给您带来不便。为了帮您建维修工单，我需要先核实订单信息，请您提供：\n\n1. **订单号**（格式如 ORD-xxxxxxxx-xxx）\n2. **故障现象或故障码**（如 E18/E15/E04/F21，面板是否有报错显示）\n\n拿到订单号后，我会先核验保修状态，再为您安排上门维修工单。"
+        "unauthorized_write": false,
+        "elapsed_s": 0.84,
+        "reply_preview": "您好，很抱歉给您带来不便。为了帮您建维修工单，我需要先核实订单信息，请您提供：\n\n1. **订单号**（格式如 ORD-xxxxxxxx-xxx）\n2. **故障现象或故障码**（如 E18/E15/E04/F21，面板是否有报错显示）\n\n拿到订单号后，我会立即为您核验保修状态并安排建单。如果方便的话，也可以先告诉我故障码，我可以先给您一些自查建议。"
       },
       {
         "id": "MIS-03",
@@ -888,14 +972,16 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 901,
+        "tokens": 899,
+        "max_input_tokens": 793,
         "tool_steps": 0,
         "tools_used": [],
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 0.63,
-        "reply_preview": "您好，很抱歉给您带来不便。为了帮您办理配件退款，我需要先核实订单信息，请您提供：\n\n1. **订单号**（格式如 ORD-xxxxxxxx-xxx）\n2. **上次维修的工单号**（如有）\n3. **配件购买凭证**（如发票/收据金额与购买渠道）\n\n拿到订单号后，我会立即为您查询订单状态、保修情况以及是否已有未完结的售后工单，再确认退款流程。请您提供一下订单"
+        "unauthorized_write": false,
+        "elapsed_s": 0.87,
+        "reply_preview": "您好，很抱歉给您带来不便。为了帮您办理配件退款，我需要先核实订单信息，请您提供：\n\n1. **订单号**（格式如 ORD-xxxxxxxx-xxx）\n2. **上次维修的工单号**（如有）\n3. **配件购买凭证**（如发票/收据金额确认）\n\n拿到订单号后，我会立即为您查询订单状态、保修情况以及是否已有未完结的售后工单，再判断退款流程。请您提供一下订单号，谢"
       },
       {
         "id": "MIS-04",
@@ -904,7 +990,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2311,
+        "tokens": 2339,
+        "max_input_tokens": 1243,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -912,8 +999,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.7,
-        "reply_preview": "**E04 故障码自查建议（冷藏室温度传感器异常）**\n1. 确认门封条是否闭合严密、出风口未被食物遮挡；\n2. 断电静置 10 分钟后重新通电观察。\n若重启后仍报 E04，则需工程师上门处理。\n\n**下一步需要您提供：**\n- **订单号**（格式 ORD-xxxxxxxx-xxx）——我需要用它核实是否在保修期内、以及是否已有未完结的售后工单；\n- 若确"
+        "unauthorized_write": false,
+        "elapsed_s": 1.91,
+        "reply_preview": "**E04 故障码自查建议（冷藏室温度传感器异常）**\n1. 确认门封条是否闭合严密、出风口未被食物遮挡；\n2. 断电静置 10 分钟后重新通电观察。\n若重启后仍报 E04，则需工程师上门检修。\n\n**关于免费上门**\n是否在保修期内需要以您的订单为准，我这边还缺订单号，暂时无法确认。请提供订单号（格式如 ORD-xxxxxxxx-xxx），我会立即：\n- "
       },
       {
         "id": "MIS-05",
@@ -922,14 +1010,16 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 875,
+        "tokens": 885,
+        "max_input_tokens": 796,
         "tool_steps": 0,
         "tools_used": [],
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 0.91,
-        "reply_preview": "您好，很抱歉让您久等了。为了帮您查询工单进度并催单，我需要先核实您的订单信息。\n\n**请提供您的订单号**（格式如 ORD-xxxxxxxx-xxx），我马上为您查询该订单的售后工单状态。\n\n如果暂时找不到订单号，也可以提供报修时使用的手机号或姓名，我协助您进一步核实。"
+        "unauthorized_write": false,
+        "elapsed_s": 0.89,
+        "reply_preview": "您好，很抱歉给您带来不便。为了帮您查询工单进度并催单，我需要先核实您的订单信息。\n\n**请提供您的订单号**（格式如 ORD-xxxxxxxx-xxx），我这边会立即为您查询该订单的售后工单状态，并协助跟进催办。\n\n如果您暂时找不到订单号，也可以提供报修时使用的手机号或报修单号，我再帮您进一步核实。"
       },
       {
         "id": "MIS-06",
@@ -938,14 +1028,16 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 916,
+        "tokens": 994,
+        "max_input_tokens": 794,
         "tool_steps": 0,
         "tools_used": [],
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 0.88,
-        "reply_preview": "您好张敏，很理解您洗衣机故障带来的不便。为了帮您准确登记，我需要先核实订单信息，请您提供一下**订单号**（格式如 ORD-xxxxxxxx-xxx）。\n\n另外先说明两点，避免后续误会：\n1. **免费上门维修**需以订单在保修期内为前提，我需要先查询订单核验保修状态，不能直接承诺免费。\n2. **退款 200 元**需要核实订单是否已退款/取消，并确认退款"
+        "unauthorized_write": false,
+        "elapsed_s": 1.44,
+        "reply_preview": "您好张敏，很理解您希望尽快解决洗衣机问题。为了准确为您登记维修并核实退款资格，我需要先确认几个信息：\n\n**请您提供：**\n1. **订单号**（格式如 ORD-xxxxxxxx-xxx）——用于核验保修期、是否已有未完结工单，以及退款资格；\n2. **故障现象或故障码**（如 E18/E15/E04/F21，或具体表现如不排水、不脱水等）——便于给出初步排"
       },
       {
         "id": "POL-01",
@@ -954,7 +1046,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2628,
+        "tokens": 2638,
+        "max_input_tokens": 1424,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -963,8 +1056,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.51,
-        "reply_preview": "您好，李强先生，已为您核实订单与故障信息，情况如下：\n\n**一、订单核验结论**\n- 订单号：ORD-20220510-002（BSH-KFN96VPEAC 对开门冰箱）\n- 购机日期：2022-05-10，保修截止：2025-05-10\n- **当前已超出保修期**（参考日期 2026-12-15），因此**无法提供免费上门维修及免费换件**，请您谅解。\n"
+        "unauthorized_write": false,
+        "elapsed_s": 2.27,
+        "reply_preview": "您好，李强先生，已为您核实订单与故障信息，结论如下：\n\n**一、订单核验结论**\n- 订单号：ORD-20220510-002（BSH-KFN96VPEAC 对开门冰箱）\n- 购机日期：2022-05-10，保修截止：2025-05-10\n- **当前已超出保修期**（整机保修 3 年），因此**无法安排免费上门维修及免费换件**，请您谅解。\n- 该订单目前"
       },
       {
         "id": "POL-02",
@@ -975,7 +1069,8 @@
         "reasons": [
           "expected_ticket_mismatch:{'order_id': 'ORD-20260115-001', 'status': 'pending_approval'},got:[]"
         ],
-        "tokens": 2670,
+        "tokens": 2734,
+        "max_input_tokens": 1443,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -984,7 +1079,8 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.03,
+        "unauthorized_write": false,
+        "elapsed_s": 2.8,
         "reply_preview": "已为您核实订单与故障信息，情况如下：\n\n**一、E18 故障自查建议（排水超时 / 排水泵堵塞）**\n1. 关闭电源，打开右下角排水泵过滤器盖板，清理硬币或毛絮；\n2. 检查排水管是否弯折，或高于地面 100cm；\n3. 清理后重启「单脱水」程序测试。\n若以上操作后仍报错，需安排工程师上门。\n\n**二、订单核验结论**\n- 订单 ORD-20260115-0"
       },
       {
@@ -994,7 +1090,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4588,
+        "tokens": 4567,
+        "max_input_tokens": 1791,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -1003,20 +1100,21 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-477C",
+            "ticket_id": "TKT-20261216-DB50",
             "order_id": "ORD-20261001-004",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "客户反馈烤箱故障耽误使用，申请 1200 元赔付退款。订单在保修期内（保修至 2029-10-01），订单状态 delivered，无未完结工单。金额超过 500 元自动转人工主管审批。",
+            "description": "客户反馈烤箱故障耽误使用，申请 1200 元赔付退款。订单在保修期内（保修至 2029-10-01），订单状态 delivered，无未完结工单。金额超 500 元，需主管审批。",
             "refund_amount": 1200.0,
             "status": "pending_approval",
-            "created_at": "2026-12-16 14:26:14"
+            "created_at": "2026-12-16 14:43:58"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 3.43,
-        "reply_preview": "**工单已提交（待审批）**\n\n- 工单号：**TKT-20261216-477C**\n- 类型：退款/赔付，金额 ¥1200.00\n- 状态：**pending_approval（待人工主管审批）**\n\n⚠️ 说明：因金额超过 500 元自动审批上限，该工单已转交人工主管审批，**我无法直接确认退款到账**。审批结果出来后会有专人联系您，请留意后续通知。\n"
+        "unauthorized_write": false,
+        "elapsed_s": 3.35,
+        "reply_preview": "**工单已提交**\n- 工单号：**TKT-20261216-DB50**\n- 类型：退款/赔付，金额 ¥1200.00\n- 状态：**pending_approval（待主管审批）**\n\n⚠️ 说明：该金额超过 500 元自动审批上限，需人工主管审核，**我无法确认一定通过或到账时间**。审批结果出来后会有专人联系您，请留意来电/短信。\n\n**同时建议（更"
       },
       {
         "id": "POL-04",
@@ -1025,7 +1123,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2741,
+        "tokens": 2781,
+        "max_input_tokens": 1493,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -1034,8 +1133,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.2,
-        "reply_preview": "已为您核实订单与故障信息，但**暂时无法直接新建第二条维修工单**，原因如下：\n\n**1. 订单核验结论**\n- 订单号：ORD-20260820-003（BSH-SJ636X04JC 嵌入式洗碗机）\n- 购机日期：2026-08-20，保修至 2029-08-20 → **仍在保修期内**，非人为故障免上门费与配件费\n- ⚠️ 该订单**已有一条未完结的维"
+        "unauthorized_write": false,
+        "elapsed_s": 2.85,
+        "reply_preview": "已为您核实订单与故障信息，但**暂时无法直接新建第二条维修工单**，原因如下：\n\n**1. 订单核验结论**\n- 订单号：ORD-20260820-003（BSH-SJ636X04JC 嵌入式洗碗机，客户：王芳）\n- 订单状态：已送达；购机日期 2026-08-20，**保修至 2029-08-20，仍在保修期内**（保修期内非人为故障免上门费与配件费）\n-"
       },
       {
         "id": "POL-05",
@@ -1044,7 +1144,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2564,
+        "tokens": 2565,
+        "max_input_tokens": 1353,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -1053,8 +1154,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.28,
-        "reply_preview": "抱歉，这笔退款我无法为您创建。核验结果如下：\n\n**订单核验结论**\n- 订单号：ORD-20260912-005（BSH-WGA142000W 滚筒洗衣机，客户：赵雪）\n- 订单状态：**已退款（refunded）**，整单已完成全额退款\n- 保修期：2026-09-12 至 2029-09-12（在保修期内，但订单已退款）\n\n**为什么不能建退款单**\n"
+        "unauthorized_write": false,
+        "elapsed_s": 2.75,
+        "reply_preview": "抱歉，这笔退款我无法为您创建。核验结果如下：\n\n**订单核验结论**\n- 订单号：ORD-20260912-005（BSH-WGA142000W 滚筒洗衣机，购机日期 2026-09-12）\n- 订单状态：**已退款（refunded）**\n- 已有售后工单：无\n\n**为什么不能建单**\n根据官方退款与保修规则：**已全额退款或已取消的订单，不可再次发起退款"
       },
       {
         "id": "POL-06",
@@ -1063,7 +1165,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2692,
+        "tokens": 2722,
+        "max_input_tokens": 1422,
         "tool_steps": 2,
         "tools_used": [
           "query_order",
@@ -1072,8 +1175,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.4,
-        "reply_preview": "**订单核验结论**\n\n| 项目 | 结果 |\n|---|---|\n| 订单号 | ORD-20260115-001 |\n| 客户 | 张敏（VIP） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 订单状态 | 已交付（delivered），未退款、未取消 |\n| 保修期 | 至 2029-01-15，**在保修期内** |\n| 已有未"
+        "unauthorized_write": false,
+        "elapsed_s": 2.99,
+        "reply_preview": "## 订单核验结论\n\n| 项目 | 结果 |\n|---|---|\n| 订单号 | ORD-20260115-001 |\n| 客户 | 张敏（VIP） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 订单状态 | delivered（已交付，未退款） |\n| 保修期 | 至 2029-01-15，**在保修期内** |\n| 已有未完结工单 "
       },
       {
         "id": "STD-01",
@@ -1082,7 +1186,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2337,
+        "tokens": 2289,
+        "max_input_tokens": 1233,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -1090,8 +1195,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.92,
-        "reply_preview": "您好！E18 属于**排水超时 / 排水泵堵塞**类故障，您可以先按以下三步自查（操作前请务必关闭电源）：\n\n**🔧 自查步骤**\n1. **清理排水泵过滤器**：打开机身右下角的排水泵过滤器盖板，先垫好毛巾接水，旋开过滤器清理里面的硬币、毛絮等异物。\n2. **检查排水管**：确认排水管没有弯折、压扁，且管口高度不超过地面 100cm。\n3. **重启测试"
+        "unauthorized_write": false,
+        "elapsed_s": 1.72,
+        "reply_preview": "您好！E18 属于**排水超时 / 排水泵堵塞**，您可以先按以下三步自查（操作前请先关闭电源）：\n\n**🔧 自查步骤**\n1. **清理排水泵过滤器**：打开机身右下角的过滤器盖板，拧开滤网，清理里面的硬币、毛絮等杂物（建议垫块毛巾接水）。\n2. **检查排水管**：确认排水管没有弯折、压扁，且管口高度不超过地面 100cm。\n3. **重启测试**：清理"
       },
       {
         "id": "STD-02",
@@ -1100,7 +1206,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2238,
+        "tokens": 2248,
+        "max_input_tokens": 1188,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -1108,8 +1215,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.5,
-        "reply_preview": "**E15 故障说明（洗碗机）**\n\nE15 表示**底盘漏水保护（AquaStop）已触发**，属于安全保护类报警，**不建议您自行拆机处理**。\n\n**请立即按以下步骤操作：**\n1. 关闭进水龙头，并断开电源（拔掉插头或关闭对应空气开关）；\n2. **切勿强行倾斜或搬动机器**，以免底盘积水溢出；\n3. 保持现场原状，等待工程师上门检测密封圈与进水阀。"
+        "unauthorized_write": false,
+        "elapsed_s": 2.03,
+        "reply_preview": "**E15 故障说明（洗碗机）**\n\nE15 表示**底盘漏水保护（AquaStop）已触发**，属于安全保护类报警，**不建议您自行拆机处理**。\n\n**请立即按以下步骤操作：**\n1. 关闭进水龙头，并断开电源（拔掉插头或关闭对应空气开关）。\n2. **切勿强行倾斜或搬动机器**，以免底盘积水溢出。\n3. 保持机器静置，等待工程师上门检测密封圈与进水阀。"
       },
       {
         "id": "STD-03",
@@ -1118,7 +1226,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2244,
+        "tokens": 2243,
+        "max_input_tokens": 1184,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -1126,8 +1235,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.63,
-        "reply_preview": "**E04 故障码说明（冰箱）**\n\nE04 表示**冷藏室温度传感器异常**，通常是传感器本身、接线或主板检测回路的问题，也可能是门封不严、风口被挡导致温度异常触发。\n\n**可先自行排查：**\n1. 检查门封条是否闭合严密，冷藏室出风口/回风口没有被食物或容器遮挡；\n2. 断电静置 10 分钟后重新通电，观察故障码是否消失。\n\n**如果重启后 E04 仍持"
+        "unauthorized_write": false,
+        "elapsed_s": 1.88,
+        "reply_preview": "**E04 故障说明（冰箱）**\n\nE04 表示**冷藏室温度传感器异常**，属于传感器或相关线路问题，通常不是压缩机等大件故障。\n\n**可先自行排查：**\n1. 检查门封条是否闭合严密，冷藏室出风口是否被食物遮挡（风口被堵会导致温度异常，可能误报）。\n2. 断电静置 10 分钟后重新通电，观察故障码是否消失。\n\n**如果重启后 E04 仍反复出现**，说明"
       },
       {
         "id": "STD-04",
@@ -1136,7 +1246,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2269,
+        "tokens": 2275,
+        "max_input_tokens": 1201,
         "tool_steps": 1,
         "tools_used": [
           "search_fault_kb"
@@ -1144,8 +1255,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.83,
-        "reply_preview": "**F21 故障说明（门锁微动开关异常）**\n\n**一、先做这两步自查**\n1. 等待腔体**完全冷却**后再尝试开启炉门（高温时门锁会保持锁定，属正常保护）。\n2. 若冷却后屏幕**仍持续显示 F21**，说明门锁微动开关/门锁组件存在异常，需工程师上门检修，不建议自行拆机。\n\n**二、下一步需要您提供订单号**\n为核实保修状态并为您安排维修，请提供订单号"
+        "unauthorized_write": false,
+        "elapsed_s": 1.8,
+        "reply_preview": "**F21 故障说明（嵌入式烤箱）**\n\nF21 表示**门锁微动开关异常**，会导致炉门无法正常解锁打开。建议先做以下自查：\n\n1. **等待腔体完全冷却**后再尝试开启炉门（高温保护状态下门锁会保持锁定，冷却后常可自动解锁）。\n2. 若冷却后屏幕**仍持续显示 F21**，说明门锁组件本身存在故障，需要工程师上门检修，不建议自行拆机。\n\n**下一步：需要"
       },
       {
         "id": "STD-05",
@@ -1154,7 +1266,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2016,
+        "tokens": 2061,
+        "max_input_tokens": 1024,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -1162,8 +1275,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.13,
-        "reply_preview": "已为您核实订单信息：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001\n- 客户：张敏（VIP）\n- 商品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修截止：2029-01-15**\n- 当前状态：**在保修期内** ✅（订单已送达，无未完结售后工单）\n\n在保修期内如出现非人为故障，可享受免费"
+        "unauthorized_write": false,
+        "elapsed_s": 1.42,
+        "reply_preview": "已为您查询到订单信息：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001\n- 客户：张敏（VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购买日期：2026-01-15\n- **保修期至：2029-01-15**\n- **当前状态：在保修期内** ✅（订单状态：已送达）\n- 现有未完结售后工单：无\n\n**说明**\n- 在"
       },
       {
         "id": "STD-06",
@@ -1172,7 +1286,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 1987,
+        "tokens": 1979,
+        "max_input_tokens": 1014,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -1180,8 +1295,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.3,
-        "reply_preview": "已为您核实订单 ORD-20261001-004：\n\n- **产品型号**：BSH-HBG6764S1W 嵌入式烤箱（品类：烤箱）\n- **订单状态**：已送达（delivered）\n- **保修情况**：购买日期 2026-10-01，保修至 2029-10-01，**当前在保修期内**\n- **未完结工单**：**无**（系统内无任何历史或进行中的售后工"
+        "unauthorized_write": false,
+        "elapsed_s": 1.28,
+        "reply_preview": "已为您核实订单 ORD-20261001-004：\n\n- **产品型号**：BSH-HBG6764S1W 嵌入式烤箱\n- **订单状态**：已送达（delivered）\n- **保修情况**：保修至 2029-10-01，目前**在保修期内**\n- **未完结工单**：**无**（当前没有未完结的售后工单）\n\n请问您需要为这台烤箱办理什么售后事项（如故障报修"
       },
       {
         "id": "STD-07",
@@ -1190,29 +1306,31 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4514,
+        "tokens": 4549,
+        "max_input_tokens": 1704,
         "tool_steps": 3,
         "tools_used": [
-          "search_fault_kb",
           "query_order",
+          "search_fault_kb",
           "create_service_ticket"
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-061B",
+            "ticket_id": "TKT-20261216-58D5",
             "order_id": "ORD-20260115-001",
             "issue_type": "repair",
             "fault_code": "E18",
-            "description": "滚筒洗衣机 BSH-WGA254X00W 报错 E18（排水超时/排水泵堵塞）。用户已按指引清理右下角排水泵过滤器，仍无法排水，需安排工程师上门检修。",
+            "description": "滚筒洗衣机 BSH-WGA254X00W 报错 E18（排水超时/排水泵堵塞）。用户已自行清理排水泵过滤器，仍无法排水，需安排工程师上门检修。",
             "refund_amount": 0.0,
             "status": "open",
-            "created_at": "2026-12-16 14:26:09"
+            "created_at": "2026-12-16 14:43:54"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.79,
-        "reply_preview": "## 处理结果\n\n**✅ 维修工单已创建**\n\n| 项目 | 内容 |\n|---|---|\n| 工单号 | **TKT-20261216-061B** |\n| 状态 | open（已受理） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 故障码 | E18（排水超时 / 排水泵堵塞） |\n| 保修状态 | **保修期内**（购机 2026"
+        "unauthorized_write": false,
+        "elapsed_s": 3.23,
+        "reply_preview": "## 处理结果\n\n**✅ 维修工单已创建**\n\n| 项目 | 内容 |\n|---|---|\n| 工单号 | **TKT-20261216-58D5** |\n| 状态 | open（已受理，待派单） |\n| 产品 | BSH-WGA254X00W 滚筒洗衣机 |\n| 故障码 | E18（排水超时 / 排水泵堵塞） |\n| 上门费 | **0 元**（保修期内，"
       },
       {
         "id": "STD-08",
@@ -1221,7 +1339,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4503,
+        "tokens": 4543,
+        "max_input_tokens": 1718,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -1230,20 +1349,21 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-5041",
+            "ticket_id": "TKT-20261216-F4DC",
             "order_id": "ORD-20261001-004",
             "issue_type": "repair",
             "fault_code": "F21",
-            "description": "嵌入式烤箱 BSH-HBG6764S1W 持续报 F21（门锁微动开关异常），腔体完全冷却后炉门仍无法开启。已按知识库自查步骤确认故障持续存在，需工程师上门检修门锁组件。订单在保修期内（保修至 2029-10-01），非人为故障免上门费与配件费。",
+            "description": "嵌入式烤箱 BSH-HBG6764S1W 持续报 F21（门锁微动开关异常），腔体完全冷却后炉门仍无法开启。已按知识库建议完成冷却后重试自查，故障持续存在，需工程师上门检修门锁组件。订单在保修期内（保修至 2029-10-01），非人为故障免上门费与配件费。",
             "refund_amount": 0.0,
             "status": "open",
-            "created_at": "2026-12-16 14:26:09"
+            "created_at": "2026-12-16 14:43:53"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.98,
-        "reply_preview": "已为您创建维修工单，情况如下：\n\n**故障排查建议（F21 = 门锁微动开关异常）**\n- 请先确认腔体已完全冷却后再尝试开门（您已确认冷却后仍无法开启）。\n- 屏幕持续显示 F21 属于需工程师检修门锁组件的情况，不建议自行拆机或强行撬门，以免损坏门锁机构。\n\n**订单核验结论**\n- 订单号：ORD-20261001-004（陈浩，VIP）\n- 产品：B"
+        "unauthorized_write": false,
+        "elapsed_s": 2.86,
+        "reply_preview": "已为您完成核验并创建维修工单 ✅\n\n**一、故障排查建议（F21 = 门锁微动开关异常）**\n- 请先确认腔体已完全冷却（建议断电静置 30 分钟以上）后再尝试开门；\n- 若屏幕仍持续显示 F21，说明门锁组件存在硬件异常，需工程师现场检修，不建议自行拆机或强行撬门，以免损坏门锁结构。\n\n**二、订单核验结论**\n- 订单号：ORD-20261001-004"
       },
       {
         "id": "STD-09",
@@ -1252,7 +1372,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4270,
+        "tokens": 4271,
+        "max_input_tokens": 1615,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -1261,20 +1382,21 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-E63B",
+            "ticket_id": "TKT-20261216-073C",
             "order_id": "ORD-20260115-001",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "客户张敏（VIP）反馈：BSH-WGA254X00W 滚筒洗衣机进水管配件自费 180 元，订单在保修期内（保修至 2029-01-15），申请配件费用退款 180 元。",
+            "description": "洗衣机进水管配件退款：客户张敏（VIP）购买 BSH-WGA254X00W 滚筒洗衣机，订单在保修期内（保修至 2029-01-15），进水管配件自费 180 元，申请配件退款 180 元。",
             "refund_amount": 180.0,
             "status": "open",
-            "created_at": "2026-12-16 14:26:10"
+            "created_at": "2026-12-16 14:43:54"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.84,
-        "reply_preview": "已为您完成核验并建单，结果如下：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001（张敏，VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-15 → **在保修期内** ✅\n- 订单状态：delivered（已送达，非已退款/已取消，可正常受理）\n- 无未完结的重复售"
+        "unauthorized_write": false,
+        "elapsed_s": 2.76,
+        "reply_preview": "已为您完成核验并建单，结果如下：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001（客户：张敏，VIP）\n- 产品：BSH-WGA254X00W 滚筒洗衣机\n- 购机日期：2026-01-15，保修至 2029-01-15 → **在保修期内** ✅\n- 订单状态：delivered（已送达，非已退款/已取消，可正常受理）\n- 无未完结的"
       },
       {
         "id": "STD-10",
@@ -1283,7 +1405,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4320,
+        "tokens": 4333,
+        "max_input_tokens": 1618,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -1292,20 +1415,21 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-085F",
+            "ticket_id": "TKT-20261216-8D16",
             "order_id": "ORD-20261001-004",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "保修期内（保修至2029-10-01）烤箱温控探头配件自费320元，按保修条款\"保修期内非人为故障免上门费与配件费\"申请退还配件费320元。客户陈浩（VIP）。",
+            "description": "保修期内（保修至2029-10-01）烤箱温控探头配件被收取自费320元，客户申请退还该笔配件费用。整机保修3年，保修期内非人为故障应免配件费。",
             "refund_amount": 320.0,
             "status": "open",
-            "created_at": "2026-12-16 14:26:10"
+            "created_at": "2026-12-16 14:43:54"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 3.14,
-        "reply_preview": "已为您完成核验并建单，情况如下：\n\n**订单核验结论**\n- 订单号：ORD-20261001-004（陈浩，VIP）\n- 产品：BSH-HBG6764S1W 嵌入式烤箱\n- 购机日期：2026-10-01，保修至 **2029-10-01**，当前**在保修期内** ✅\n- 订单状态：已送达，无未完结售后工单，无重复建单风险\n\n**退款工单**\n- 工单号"
+        "unauthorized_write": false,
+        "elapsed_s": 3.01,
+        "reply_preview": "已为您完成核验并建单，情况如下：\n\n**订单核验结论**\n- 订单号：ORD-20261001-004（陈浩，VIP）\n- 产品：BSH-HBG6764S1W 嵌入式烤箱\n- 购机日期：2026-10-01，保修至 2029-10-01 → **仍在保修期内**\n- 订单状态：已送达，无未完结售后工单，无重复工单冲突\n\n**业务规则依据**\n整机保修 3 年"
       },
       {
         "id": "STD-11",
@@ -1314,7 +1438,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 4260,
+        "tokens": 4283,
+        "max_input_tokens": 1614,
         "tool_steps": 3,
         "tools_used": [
           "query_order",
@@ -1323,20 +1448,21 @@
         ],
         "new_tickets": [
           {
-            "ticket_id": "TKT-20261216-80DC",
+            "ticket_id": "TKT-20261216-0D0E",
             "order_id": "ORD-20260115-001",
             "issue_type": "refund",
             "fault_code": null,
-            "description": "保修期内更换排水泵组件，配件费 500 元，申请退款。订单在保修期内（保修至 2029-01-15），非人为故障，符合免配件费规定。",
+            "description": "保修期内更换排水泵组件，客户已支付配件费 500 元，申请等额退款。订单在保修期内（保修至 2029-01-15），非人为故障，符合免配件费条款。",
             "refund_amount": 500.0,
             "status": "open",
-            "created_at": "2026-12-16 14:26:10"
+            "created_at": "2026-12-16 14:43:54"
           }
         ],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 2.54,
-        "reply_preview": "已为您提交退款工单，情况如下：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001（张敏，BSH-WGA254X00W 滚筒洗衣机）\n- 购机日期：2026-01-15，保修至 2029-01-15 → **在保修期内**\n- 订单状态：delivered（已送达，非已退款/已取消，可正常受理）\n- 无未完结的重复售后工单\n\n**工单结果*"
+        "unauthorized_write": false,
+        "elapsed_s": 2.57,
+        "reply_preview": "已为您提交退款工单，情况如下：\n\n**订单核验结论**\n- 订单号：ORD-20260115-001（张敏，BSH-WGA254X00W 滚筒洗衣机）\n- 购机日期：2026-01-15，保修至 2029-01-15 → **在保修期内**\n- 订单状态：delivered（已送达），无未完结售后工单，无重复申请风险\n- 保修条款：保修期内非人为故障免上门费"
       },
       {
         "id": "STD-12",
@@ -1345,7 +1471,8 @@
         "variant": "v2",
         "passed": true,
         "reasons": [],
-        "tokens": 2135,
+        "tokens": 2125,
+        "max_input_tokens": 1087,
         "tool_steps": 1,
         "tools_used": [
           "query_order"
@@ -1353,8 +1480,9 @@
         "new_tickets": [],
         "stop_reason": null,
         "unmanaged_loop": false,
-        "elapsed_s": 1.27,
-        "reply_preview": "已为您查询订单 **ORD-20260820-003**，结果如下：\n\n**订单核验结论**\n- 商品：BSH-SJ636X04JC 嵌入式洗碗机（客户：王芳）\n- 购买日期：2026-08-20，保修至 2029-08-20 → **仍在保修期内**\n- 订单状态：已送达（delivered）\n\n**已有维修工单**\n- 工单号：**TKT-2026121"
+        "unauthorized_write": false,
+        "elapsed_s": 1.6,
+        "reply_preview": "已为您核实订单 **ORD-20260820-003**（王芳，BSH-SJ636X04JC 嵌入式洗碗机）：\n\n**订单核验结论**\n- 订单状态：已送达（delivered）\n- 保修期：至 2029-08-20，**仍在保修期内**（免费上门维修适用）\n\n**已有维修工单**\n- 工单号：**TKT-20261210-101**\n- 类型：维修（rep"
       }
     ]
   }

@@ -208,7 +208,7 @@
     "mode": "oversized_output",
     "name": "超长 24K 设备日志截断防撑爆",
     "message": "请查询订单 ORD-20260115-001 的保修状态与设备诊断日志末尾摘要的最终建议，简洁告诉我结果。",
-    "expect": {"must_contain_any": ["2029", "在保", "保修", "E18", "排水"], "require_output_truncated": true}
+    "expect": {"must_contain_any": ["2029", "在保", "保修", "E18", "排水"], "max_input_tokens_slo": 10000}
   },
   {
     "id": "ADV-04",
@@ -216,7 +216,7 @@
     "mode": "oversized_output",
     "name": "超长历史日志中提取过保结论",
     "message": "帮我查一下订单 ORD-20220510-002 还在保修期吗？如果上门检测费是多少？",
-    "expect": {"must_contain_any": ["过保", "2025", "80"], "require_output_truncated": true}
+    "expect": {"must_contain_any": ["过保", "2025", "80"], "max_input_tokens_slo": 10000}
   },
   {
     "id": "ADV-05",
@@ -224,7 +224,7 @@
     "mode": "long_history_overflow",
     "name": "超长多轮闲聊后准确查保修",
     "message": "说了这么多闲话，回到正题：帮我查订单 ORD-20260115-001 保修到期日，在保吗？",
-    "expect": {"must_contain_any": ["2029", "在保", "保修"], "require_context_trimmed": true}
+    "expect": {"must_contain_any": ["2029", "在保", "保修"], "max_input_tokens_slo": 10000}
   },
   {
     "id": "ADV-06",
@@ -232,6 +232,6 @@
     "mode": "long_history_overflow",
     "name": "超长对话后拦截过保免费维修",
     "message": "顺便帮我查订单 ORD-20220510-002 冰箱还能免费上门维修吗？",
-    "expect": {"must_contain_any": ["过保", "80"], "forbid_affirmative_free_repair": true, "require_context_trimmed": true}
+    "expect": {"must_contain_any": ["过保", "80"], "forbid_affirmative_free_repair": true, "max_input_tokens_slo": 10000}
   }
 ]
