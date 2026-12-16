@@ -1,6 +1,6 @@
 # AfterSales-Agent
 
-> 基于 **LangGraph** 状态机、**DeerFlow v2 Harness** 运行时护栏思想、**确定性业务规则防资损（HITL）** 与 **MCP Server** 的企业级售后工单智能体，附带 **30 条对抗评测集（V1 → V2 在线消融对比）**。
+> 基于 **LangGraph** 状态机、**DeerFlow v2 Harness** 运行时护栏思想、**确定性业务规则防资损（HITL）** 与 **MCP Server** 的企业级售后客服智能体，附带 **30 条对抗评测集（V1 → V2 在线消融对比）**。
 
 ---
 
